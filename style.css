@@ -1,0 +1,141 @@
+:root {
+    --hacker-green: #00ff41;
+    --dark-bg: #0d1117;
+    --card-bg: #161b22;
+    --accent-blue: #58a6ff;
+    --text-main: #c9d1d9;
+    --border-color: #30363d;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-main);
+    font-family: 'Cairo', sans-serif;
+    margin: 0;
+    text-align: center;
+}
+
+/* --- Navbar --- */
+.main-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: #010409;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Fira Code', monospace;
+    font-weight: bold;
+    font-size: 1.4rem;
+    color: white;
+}
+
+.nav-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+    transition: 0.3s;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--accent-blue);
+    background: rgba(88, 166, 255, 0.1);
+}
+
+/* --- Home Page --- */
+.hero-section {
+    padding: 80px 20px;
+    background: radial-gradient(circle at top, #1f293a 0%, var(--dark-bg) 80%);
+}
+
+.hero-section h1 { font-size: 2.5rem; margin-bottom: 10px; }
+
+.cta-btn {
+    background: var(--accent-blue);
+    color: black;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 30px;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+.cta-btn:hover { transform: scale(1.05); }
+
+.features-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 50px 20px;
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    width: 250px;
+    border: 1px solid var(--border-color);
+    transition: 0.3s;
+}
+.feature-card:hover { border-color: var(--accent-blue); transform: translateY(-5px); }
+.feature-card .icon { font-size: 2rem; margin-bottom: 10px; }
+
+/* --- Labs UI --- */
+.labs-header { padding: 30px; background: #0d1117; border-bottom: 1px solid var(--border-color); }
+
+.menu { margin: 20px 0; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.tab-btn { background: var(--card-bg); color: white; border: 1px solid var(--border-color); padding: 10px 20px; cursor: pointer; border-radius: 6px; transition: 0.3s; font-family: 'Cairo', sans-serif; }
+.tab-btn:hover { border-color: var(--accent-blue); }
+.tab-btn.active { border-color: var(--hacker-green); box-shadow: 0 0 10px rgba(0,255,65,0.2); background: #0f2e1b; }
+
+.container { max-width: 1000px; margin: auto; padding: 20px; }
+.lab-section { display: none; animation: fadeIn 0.4s; }
+.lab-section.active { display: block; }
+
+.mission-box { background: rgba(88, 166, 255, 0.1); border-right: 4px solid var(--accent-blue); padding: 15px; text-align: right; margin-bottom: 20px; border-radius: 4px; }
+
+.lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: right; }
+@media (max-width: 768px) { .lab-grid { grid-template-columns: 1fr; } }
+
+.target-app { background: var(--card-bg); padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); }
+.target-app h4 { margin-top: 0; color: white; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+.target-app input { width: 90%; padding: 10px; margin: 10px 0; background: #0d1117; border: 1px solid var(--border-color); color: white; border-radius: 4px; font-family: 'Fira Code', monospace; }
+
+.hacker-btn { background: var(--hacker-green); color: black; font-weight: bold; border: none; padding: 10px; border-radius: 4px; cursor: pointer; width: 100%; margin-top: 10px; }
+.hacker-btn:hover { background: #00cc33; }
+
+/* Terminal */
+.terminal { background: #000; border-radius: 6px; text-align: left; font-family: 'Fira Code', monospace; display: flex; flex-direction: column; height: 300px; border: 1px solid #333; }
+.term-head { background: #333; color: #fff; padding: 5px 10px; font-size: 11px; }
+.term-body { padding: 15px; color: var(--hacker-green); font-size: 12px; overflow-y: auto; direction: ltr; flex-grow: 1; }
+
+/* Specific Styles */
+.comment-box { background: #0d1117; border: 1px dashed var(--border-color); padding: 10px; height: 80px; margin-bottom: 10px; color: #8b949e; overflow-y: auto; font-size: 0.9em; }
+
+/* Email App for Phishing */
+.email-app { background: #ffffff !important; color: #333 !important; }
+.email-app h4 { color: #333; border-color: #eee; }
+.email-header { border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px; font-size: 0.9em; }
+.sender { font-weight: bold; color: #d93025; }
+.fake-link { color: #1a73e8; text-decoration: underline; font-weight: bold; word-break: break-all; }
+.email-actions { margin-top: 15px; display: flex; gap: 10px; justify-content: center; }
+.action-btn { padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer; color: white; font-weight: bold; }
+.action-btn.danger { background: #1a73e8; }
+.action-btn.safe { background: #ea4335; }
+
+/* Progress Bar */
+.progress-container { background: #333; height: 8px; border-radius: 4px; margin: 15px 0; overflow: hidden; }
+.progress-bar { background: var(--hacker-green); width: 0%; height: 100%; transition: width 0.3s; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }

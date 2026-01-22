@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSim | منصة التعليم السيبراني</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="main-navbar">
+    <div class="logo">🛡️ CyberSim <span style="font-size:0.8em; color:#00ff41;">AR</span></div>
+    <div class="nav-links">
+        <a href="#" onclick="switchPage('home-page')" class="nav-item active">الرئيسية</a>
+        <a href="#" onclick="switchPage('labs-page')" class="nav-item">منطقة اللابات</a>
+        <a href="#" onclick="switchPage('about-page')" class="nav-item">عن المشروع</a>
+    </div>
+</nav>
+
+<div id="home-page" class="page-view active">
+    <header class="hero-section">
+        <h1>احترف الأمن السيبراني <span style="color: #58a6ff;">بالممارسة</span></h1>
+        <p>منصة تفاعلية عربية لمحاكاة الهجمات واكتشاف الثغرات في بيئة آمنة معزولة.</p>
+        <button class="cta-btn" onclick="switchPage('labs-page')">ابدأ التدريب الآن 🚀</button>
+    </header>
+
+    <div class="features-container">
+        <div class="feature-card">
+            <div class="icon">🔒</div>
+            <h3>بيئة آمنة (Sandbox)</h3>
+            <p>تدرب على الهجمات الحقيقية دون أي مخاطر قانونية أو تقنية على جهازك.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">💻</div>
+            <h3>محاكاة واقعية</h3>
+            <p>تفاعل مع أنظمة وهمية (Web & Mail) تشبه الأنظمة الحقيقية تماماً.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🛡️</div>
+            <h3>تعلم الدفاع</h3>
+            <p>لا نكتفي بتعليمك الاختراق، بل نعلمك كيف تكتشف الهجوم وتحمي نفسك.</p>
+        </div>
+    </div>
+</div>
+
+<div id="labs-page" class="page-view" style="display: none;">
+    <header class="labs-header">
+        <h2>مركز عمليات الأمن (SOC Simulation)</h2>
+        <p>اختر نوع الهجوم من القائمة للبدء في المحاكاة</p>
+    </header>
+
+    <nav class="menu">
+        <button class="tab-btn active" onclick="showLab('sql')">💉 SQL Injection</button>
+        <button class="tab-btn" onclick="showLab('bruteforce')">🔑 Brute Force</button>
+        <button class="tab-btn" onclick="showLab('xss')">📝 XSS Attack</button>
+        <button class="tab-btn" onclick="showLab('phishing')">🎣 Phishing</button>
+    </nav>
+
+    <div class="container">
+        
+        <section id="sql" class="lab-section active">
+            <div class="mission-box">
+                <h3>🚩 المهمة: اختراق قاعدة بيانات المستخدمين</h3>
+                <p>الموقع مصاب بثغرة SQLi. حاول تجاوز الدخول كمدير.<br>تلميح: استخدم <code>' OR 1=1 --</code></p>
+            </div>
+            <div class="lab-grid">
+                <div class="target-app">
+                    <h4>تطبيق الهدف (Login Panel)</h4>
+                    <input type="text" id="sql-input" placeholder="اسم المستخدم">
+                    <input type="password" placeholder="كلمة المرور">
+                    <button class="hacker-btn" onclick="runSQL()">تنفيذ الهجوم</button>
+                </div>
+                <div class="terminal">
+                    <div class="term-head">SQL Server Console</div>
+                    <div class="term-body" id="sql-logs">] Server listening on port 3306... [</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="bruteforce" class="lab-section">
+            <div class="mission-box">
+                <h3>🚩 المهمة: كسر كلمة المرور</h3>
+                <p>كلمة المرور ضعيفة. سيقوم النظام بتجربة "قائمة كلمات" (Dictionary Attack) آلياً.</p>
+            </div>
+            <div class="lab-grid">
+                <div class="target-app">
+                    <h4>لوحة دخول مشفرة</h4>
+                    <p style="font-size:12px; color:gray">Target User: admin</p>
+                    <div class="progress-container">
+                        <div id="bf-progress" class="progress-bar"></div>
+                    </div>
+                    <button class="hacker-btn" onclick="runBruteForce()">بدء التخمين الآلي</button>
+                </div>
+                <div class="terminal">
+                    <div class="term-head">Attack Logs</div>
+                    <div class="term-body" id="bf-logs">] Script loaded. Ready... [</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="xss" class="lab-section">
+            <div class="mission-box">
+                <h3>🚩 المهمة: حقن كود خبيث (Reflected XSS)</h3>
+                <p>الموقع يطبع التعليقات فوراً بدون تنظيف. اجعل المتصفح يظهر رسالة تنبيه.<br>الكود: <code>&lt;script&gt;alert('Hacked')&lt;/script&gt;</code></p>
+            </div>
+            <div class="lab-grid">
+                <div class="target-app">
+                    <h4>سجل الزوار (Guestbook)</h4>
+                    <div id="xss-display" class="comment-box">
+                        <p><i>لا توجد تعليقات حتى الآن...</i></p>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="xss-input" placeholder="اكتب تعليقك هنا...">
+                        <button class="hacker-btn" onclick="runXSS()">نشر التعليق</button>
+                    </div>
+                </div>
+                <div class="terminal">
+                    <div class="term-head">Browser Console</div>
+                    <div class="term-body" id="xss-logs">] Console started... [</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="phishing" class="lab-section">
+            <div class="mission-box">
+                <h3>🚩 المهمة: كشف التصيد الاحتيالي</h3>
+                <p>وصلك بريد إلكتروني يطلب تغيير كلمة المرور. دقق في الرابط واسم المرسل جيداً.</p>
+            </div>
+            <div class="lab-grid">
+                <div class="target-app email-app">
+                    <div class="email-header">
+                        <div class="sender">من: security@g00gle.com ⚠️</div>
+                        <div class="subject">موضوع: تنبيه: محاولة دخول غير مصرح بها</div>
+                    </div>
+                    <div class="email-body">
+                        <p>مرحباً،</p>
+                        <p>يرجى تأكيد حسابك فوراً عبر الرابط التالي:</p>
+                        <a href="#" class="fake-link">http://accounts.g00gle.com/login</a>
+                        <p style="font-size:10px; margin-top:10px; color:gray">لاحظ: حرف o هو في الحقيقة رقم 0</p>
+                    </div>
+                    <div class="email-actions">
+                        <button class="action-btn danger" onclick="checkPhishing('click')">🔗 اضغط الرابط</button>
+                        <button class="action-btn safe" onclick="checkPhishing('report')">🚨 إبلاغ كـ تصيد</button>
+                    </div>
+                </div>
+                <div class="terminal">
+                    <div class="term-head">Security Audit Log</div>
+                    <div class="term-body" id="phish-logs">] Monitoring User Action... [</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<div id="about-page" class="page-view" style="display: none;">
+    <div class="container" style="text-align: center; margin-top: 50px;">
+        <div class="target-app">
+            <h1>عن منصة CyberSim</h1>
+            <p>مشروع تعليمي يهدف لتبسيط مفاهيم الأمن السيبراني لطلاب الجامعات.</p>
+            <p style="margin-top:20px; color: #58a6ff;">تم التطوير بواسطة: AL saadi
+            
+            </p>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
